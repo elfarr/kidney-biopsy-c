@@ -10,5 +10,7 @@ env/
 .DS_Store
 Thumbs.db
 
+data/
+
 results/*
 !results/.gitkeep
