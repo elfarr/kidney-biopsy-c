@@ -1,0 +1,5 @@
+2026-11-19T22:15:42 INFO config=D:\Prog\kidney-biopsy-c\configs\baseline_small.json sha256=67d1c03bb2e63529619a56f907afd8f121efd299c27ce9ab42b5efa6a1e02388
+2026-11-19T22:15:42 INFO cases=['D_P000003', 'D_P000019'] seed=42 patches_per_case=16 detector={'gray_threshold': 115, 'min_component_area_px': 6, 'max_component_area_px': 160} match_radius_px=8
+2026-11-19T22:15:45 INFO case=D_P000003 patches=16 boxes=206 predictions=305 matched=25 fp=280 fn=181
+2026-11-19T22:15:47 INFO case=D_P000019 patches=16 boxes=17 predictions=430 matched=7 fp=423 fn=10
+2026-11-19T22:15:47 INFO completed cases=2 patches=32 boxes=223 predictions=735 matched=32

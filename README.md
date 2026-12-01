@@ -33,6 +33,15 @@ MONKEY содержит изображения биопсий трансплан
 - [Страница датасета в AWS Open Data](https://registry.opendata.aws/monkey/)
 - [Страница MONKEY Challenge](https://monkey.grand-challenge.org/)
 - [Официальные туториалы и код оценки](https://github.com/computationalpathologygroup/monkey-challenge)
+- [Отчёт о запуске официального туториала](docs/monkey_tutorial_run.md)
+- [Формат предсказаний и черновик сопоставления с экспертными точками](docs/evaluation_draft.md)
+- [Первый запуск официального оценщика и таблица метрик](docs/official_eval_first_metrics.md)
+- [Черновик методики baseline](docs/methodology.md)
+- [Структура S3 и локальной папки `data/`](docs/data_structure.md)
+- [Таблица соответствия случаев и сканов](docs/scan_mapping.md)
+- [Списки train/validation/test по случаям](configs/splits/monkey_public_v1.json) и [правило разделения](docs/case_splits.md)
+- [Число меток по случаям и дисбаланс классов](docs/class_statistics.md)
+- [Проверка файлов и числа случаев](docs/data_structure.md#проверка-локального-набора)
 
 ### Лицензия
 
@@ -44,8 +53,40 @@ MONKEY содержит изображения биопсий трансплан
 
 ### Доступ к данным
 
-Для просмотра списка объектов в публичном S3-хранилище требуется AWS CLI.
+Список объектов в публичном S3-хранилище можно просмотреть через AWS CLI.
 Аккаунт AWS для доступа не нужен:
 
 ```bash
 aws s3 ls --no-sign-request s3://monkey-training/
+```
+
+### Подготовка и проверка одного образца
+
+В PowerShell из корня проекта:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/prepare_monkey_sample.py
+```
+
+Сценарий загружает образец `D_P000019` (TIFF около 137 МБ), создаёт `data/sample/training.yml` с действительными путями и сохраняет сравнение изображения с аннотациями в `results/monkey_sample/`. Повторный запуск использует уже скачанный слайд. Для этого этапа не нужны AWS-аккаунт, Detectron2 и ASAP.
+
+### Первый батч базового примера
+
+После подготовки образца:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-baseline.txt
+.\.venv\Scripts\python.exe scripts/run_monkey_baseline.py
+```
+
+Команда создаёт один батч из официальной конфигурации с `tiffslide` вместо ASAP и сохраняет патч, рамку и хеши в `results/baseline_one_case/`. Параметры и результат описаны в [отчёте о первом воспроизводимом запуске](docs/baseline_one_case.md).
+
+Пробный алгоритм поиска тёмных ядер запущен на 32 патчах двух случаев. Конфигурация, команда и лог находятся в [отчёте о небольшой выборке](docs/baseline_small_run.md).
+
+### Просмотр аннотаций
+
+[Ноутбук для проверки трёх ROI на двух PAS-слайдах](notebooks/inspect_annotations.ipynb) показывает изображение и наложение меток рядом. Зависимости для его запуска перечислены в `requirements-inspection.txt`; PNG сохраняются в игнорируемом каталоге `results/annotation_inspection/`.
+
+[Сравнение аннотаций и предсказаний в трёх ROI](notebooks/compare_predictions.ipynb) показывает точки простого baseline на тех же PAS-слайдах и допускает подстановку JSON-предсказаний обученной модели. PNG сохраняются в `results/prediction_comparison/`.

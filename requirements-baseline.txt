@@ -1,0 +1,5 @@
+-r requirements.txt
+tiffslide==4.0.0
+opencv-python-headless==5.0.0.93
+typing_extensions>=4.16,<5
+wholeslidedata @ https://codeload.github.com/DIAGNijmegen/pathology-whole-slide-data/zip/b365c41e6439c98c02ad8259574d6cad291ce5e7

@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "name": "monkey_public_v1",
+    "source": "docs/scan_mapping.md",
+    "source_snapshot_date": "2026-11-19",
+    "unit": "case_id",
+    "scope": "internal split of public MONKEY training cases; not official challenge validation/test",
+    "method": "SHA-256 order of seed:case_id within each center; largest-remainder center quotas",
+    "seed": 42,
+    "target_counts": {
+      "train": 57,
+      "validation": 12,
+      "test": 12
+    },
+    "center_counts": {
+      "A": {
+        "train": 18,
+        "validation": 4,
+        "test": 4
+      },
+      "B": {
+        "train": 12,
+        "validation": 3,
+        "test": 2
+      },
+      "C": {
+        "train": 14,
+        "validation": 3,
+        "test": 3
+      },
+      "D": {
+        "train": 13,
+        "validation": 2,
+        "test": 3
+      }
+    },
+    "locked_train": [
+      "D_P000003",
+      "D_P000019"
+    ],
+    "case_ids_sha256": "1311d330e230145a372788062b5c832d3ab8fb5159a57e01c756030ef354b1fb"
+  },
+  "train": [
+    "A_P000001",
+    "A_P000002",
+    "A_P000004",
+    "A_P000006",
+    "A_P000007",
+    "A_P000011",
+    "A_P000014",
+    "A_P000017",
+    "A_P000020",
+    "A_P000021",
+    "A_P000029",
+    "A_P000030",
+    "A_P000031",
+    "A_P000032",
+    "A_P000033",
+    "A_P000034",
+    "A_P000037",
+    "A_P000038",
+    "B_P000001",
+    "B_P000002",
+    "B_P000003",
+    "B_P000004",
+    "B_P000005",
+    "B_P000007",
+    "B_P000012",
+    "B_P000013",
+    "B_P000014",
+    "B_P000015",
+    "B_P000016",
+    "B_P000019",
+    "C_P000021",
+    "C_P000022",
+    "C_P000024",
+    "C_P000025",
+    "C_P000026",
+    "C_P000028",
+    "C_P000029",
+    "C_P000031",
+    "C_P000032",
+    "C_P000033",
+    "C_P000034",
+    "C_P000035",
+    "C_P000036",
+    "C_P000039",
+    "D_P000002",
+    "D_P000003",
+    "D_P000004",
+    "D_P000005",
+    "D_P000006",
+    "D_P000010",
+    "D_P000011",
+    "D_P000013",
+    "D_P000014",
+    "D_P000015",
+    "D_P000017",
+    "D_P000018",
+    "D_P000019"
+  ],
+  "validation": [
+    "A_P000005",
+    "A_P000018",
+    "A_P000024",
+    "A_P000036",
+    "B_P000010",
+    "B_P000011",
+    "B_P000017",
+    "C_P000030",
+    "C_P000038",
+    "C_P000040",
+    "D_P000012",
+    "D_P000016"
+  ],
+  "test": [
+    "A_P000003",
+    "A_P000016",
+    "A_P000022",
+    "A_P000035",
+    "B_P000009",
+    "B_P000020",
+    "C_P000023",
+    "C_P000027",
+    "C_P000037",
+    "D_P000001",
+    "D_P000007",
+    "D_P000009"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Two-class MONKEY PAS CPG training patches from annotated ROIs",
+  "seed": 42,
+  "batch_size": 1,
+  "batches_per_case": 16,
+  "patch_size_px": 128,
+  "spacing_um_per_px": 0.5,
+  "cases": [
+    {
+      "id": "D_P000003",
+      "training_yaml": "data/inspection/D_P000003/training.yml"
+    },
+    {
+      "id": "D_P000019",
+      "training_yaml": "data/sample/training.yml"
+    }
+  ]
+}
