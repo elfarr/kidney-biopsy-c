@@ -1,0 +1,13 @@
+config_sha256=9d8c02a0f32f594b0411b80c3e2f51d9eec7920bbab3b2da50de8e63b89947cd
+split_sha256=b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9
+torch=2.15.0+cpu python=3.13.1 device=cpu seed=42
+model=TinyPointNet optimizer=Adam
+train_case=D_P000003 patches=8 boxes={'lymphocytes': 106, 'monocytes': 43}
+smoke_validation_case=D_P000019 patches=8 boxes={'lymphocytes': 2, 'monocytes': 18}
+epoch=1 train_loss=0.742975 smoke_validation_loss=0.684033
+epoch=2 train_loss=0.731412 smoke_validation_loss=0.670995
+epoch=3 train_loss=0.720243 smoke_validation_loss=0.660720
+checkpoint=results\training_smoke\model.pt sha256=e0ad8c69baf75608c5b01c1fe249c90568d721720c37e32daa199f8b29c64912
+checkpoint_reload_match=true
+inference_peak_counts={'lymphocytes': 0, 'monocytes': 13} threshold=0.5
+status=completed

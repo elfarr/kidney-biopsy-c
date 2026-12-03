@@ -1,0 +1,17 @@
+{
+  "description": "CPU smoke test of two-class point heatmap training on prepared MONKEY patches",
+  "model": "TinyPointNet",
+  "optimizer": "Adam",
+  "device": "cpu",
+  "seed": 42,
+  "train_case": "D_P000003",
+  "smoke_validation_case": "D_P000019",
+  "train_patches": 8,
+  "smoke_validation_patches": 8,
+  "epochs": 3,
+  "batch_size": 2,
+  "learning_rate": 0.001,
+  "heatmap_radius_px": 2,
+  "positive_weight": 12.0,
+  "inference_threshold": 0.5
+}
