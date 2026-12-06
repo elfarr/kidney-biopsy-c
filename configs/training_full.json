@@ -1,0 +1,238 @@
+{
+  "description": "All 57 locked MONKEY train cases, PAS CPG two-class patches",
+  "seed": 42,
+  "batch_size": 1,
+  "batches_per_case": 16,
+  "patch_size_px": 128,
+  "spacing_um_per_px": 0.5,
+  "cases": [
+    {
+      "id": "A_P000001",
+      "training_yaml": "data/train/A_P000001/training.yml"
+    },
+    {
+      "id": "A_P000002",
+      "training_yaml": "data/train/A_P000002/training.yml"
+    },
+    {
+      "id": "A_P000004",
+      "training_yaml": "data/train/A_P000004/training.yml"
+    },
+    {
+      "id": "A_P000006",
+      "training_yaml": "data/train/A_P000006/training.yml"
+    },
+    {
+      "id": "A_P000007",
+      "training_yaml": "data/train/A_P000007/training.yml"
+    },
+    {
+      "id": "A_P000011",
+      "training_yaml": "data/train/A_P000011/training.yml"
+    },
+    {
+      "id": "A_P000014",
+      "training_yaml": "data/train/A_P000014/training.yml"
+    },
+    {
+      "id": "A_P000017",
+      "training_yaml": "data/train/A_P000017/training.yml"
+    },
+    {
+      "id": "A_P000020",
+      "training_yaml": "data/train/A_P000020/training.yml"
+    },
+    {
+      "id": "A_P000021",
+      "training_yaml": "data/train/A_P000021/training.yml"
+    },
+    {
+      "id": "A_P000029",
+      "training_yaml": "data/train/A_P000029/training.yml"
+    },
+    {
+      "id": "A_P000030",
+      "training_yaml": "data/train/A_P000030/training.yml"
+    },
+    {
+      "id": "A_P000031",
+      "training_yaml": "data/train/A_P000031/training.yml"
+    },
+    {
+      "id": "A_P000032",
+      "training_yaml": "data/train/A_P000032/training.yml"
+    },
+    {
+      "id": "A_P000033",
+      "training_yaml": "data/train/A_P000033/training.yml"
+    },
+    {
+      "id": "A_P000034",
+      "training_yaml": "data/train/A_P000034/training.yml"
+    },
+    {
+      "id": "A_P000037",
+      "training_yaml": "data/train/A_P000037/training.yml"
+    },
+    {
+      "id": "A_P000038",
+      "training_yaml": "data/train/A_P000038/training.yml"
+    },
+    {
+      "id": "B_P000001",
+      "training_yaml": "data/train/B_P000001/training.yml"
+    },
+    {
+      "id": "B_P000002",
+      "training_yaml": "data/train/B_P000002/training.yml"
+    },
+    {
+      "id": "B_P000003",
+      "training_yaml": "data/train/B_P000003/training.yml"
+    },
+    {
+      "id": "B_P000004",
+      "training_yaml": "data/train/B_P000004/training.yml"
+    },
+    {
+      "id": "B_P000005",
+      "training_yaml": "data/train/B_P000005/training.yml"
+    },
+    {
+      "id": "B_P000007",
+      "training_yaml": "data/train/B_P000007/training.yml"
+    },
+    {
+      "id": "B_P000012",
+      "training_yaml": "data/train/B_P000012/training.yml"
+    },
+    {
+      "id": "B_P000013",
+      "training_yaml": "data/train/B_P000013/training.yml"
+    },
+    {
+      "id": "B_P000014",
+      "training_yaml": "data/train/B_P000014/training.yml"
+    },
+    {
+      "id": "B_P000015",
+      "training_yaml": "data/train/B_P000015/training.yml"
+    },
+    {
+      "id": "B_P000016",
+      "training_yaml": "data/train/B_P000016/training.yml"
+    },
+    {
+      "id": "B_P000019",
+      "training_yaml": "data/train/B_P000019/training.yml"
+    },
+    {
+      "id": "C_P000021",
+      "training_yaml": "data/train/C_P000021/training.yml"
+    },
+    {
+      "id": "C_P000022",
+      "training_yaml": "data/train/C_P000022/training.yml"
+    },
+    {
+      "id": "C_P000024",
+      "training_yaml": "data/train/C_P000024/training.yml"
+    },
+    {
+      "id": "C_P000025",
+      "training_yaml": "data/train/C_P000025/training.yml"
+    },
+    {
+      "id": "C_P000026",
+      "training_yaml": "data/train/C_P000026/training.yml"
+    },
+    {
+      "id": "C_P000028",
+      "training_yaml": "data/train/C_P000028/training.yml"
+    },
+    {
+      "id": "C_P000029",
+      "training_yaml": "data/train/C_P000029/training.yml"
+    },
+    {
+      "id": "C_P000031",
+      "training_yaml": "data/train/C_P000031/training.yml"
+    },
+    {
+      "id": "C_P000032",
+      "training_yaml": "data/train/C_P000032/training.yml"
+    },
+    {
+      "id": "C_P000033",
+      "training_yaml": "data/train/C_P000033/training.yml"
+    },
+    {
+      "id": "C_P000034",
+      "training_yaml": "data/train/C_P000034/training.yml"
+    },
+    {
+      "id": "C_P000035",
+      "training_yaml": "data/train/C_P000035/training.yml"
+    },
+    {
+      "id": "C_P000036",
+      "training_yaml": "data/train/C_P000036/training.yml"
+    },
+    {
+      "id": "C_P000039",
+      "training_yaml": "data/train/C_P000039/training.yml"
+    },
+    {
+      "id": "D_P000002",
+      "training_yaml": "data/train/D_P000002/training.yml"
+    },
+    {
+      "id": "D_P000003",
+      "training_yaml": "data/inspection/D_P000003/training.yml"
+    },
+    {
+      "id": "D_P000004",
+      "training_yaml": "data/train/D_P000004/training.yml"
+    },
+    {
+      "id": "D_P000005",
+      "training_yaml": "data/train/D_P000005/training.yml"
+    },
+    {
+      "id": "D_P000006",
+      "training_yaml": "data/train/D_P000006/training.yml"
+    },
+    {
+      "id": "D_P000010",
+      "training_yaml": "data/train/D_P000010/training.yml"
+    },
+    {
+      "id": "D_P000011",
+      "training_yaml": "data/train/D_P000011/training.yml"
+    },
+    {
+      "id": "D_P000013",
+      "training_yaml": "data/train/D_P000013/training.yml"
+    },
+    {
+      "id": "D_P000014",
+      "training_yaml": "data/train/D_P000014/training.yml"
+    },
+    {
+      "id": "D_P000015",
+      "training_yaml": "data/train/D_P000015/training.yml"
+    },
+    {
+      "id": "D_P000017",
+      "training_yaml": "data/train/D_P000017/training.yml"
+    },
+    {
+      "id": "D_P000018",
+      "training_yaml": "data/train/D_P000018/training.yml"
+    },
+    {
+      "id": "D_P000019",
+      "training_yaml": "data/sample/training.yml"
+    }
+  ]
+}

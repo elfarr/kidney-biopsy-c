@@ -1,0 +1,116 @@
+started_utc=2026-12-06T10:59:38.683996+00:00
+torch=2.15.0+cu132 torchvision=0.29.2+cu132 python=3.13.1
+gpu=NVIDIA GeForce RTX 4060 cuda=13.2
+provenance={"config_sha256": "e49b502a6105b6307d36260ef3d333d2eb8a9151e3a62cfefeafee1328509fb8", "patch_config_sha256": "d520df022115d8bec78452ab9dc80a59d8b1fde89691b35b1cad286d92d5596a", "prepared_summary_sha256": "8a42da9cc2ce7810d61910d7d3d31430c4f2f5a396156c65d0256f2095145a41", "split_sha256": "b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9"}
+train_cases=57 train_patches=912 boxes={'lymphocytes': 5280, 'monocytes': 4315}
+model=fasterrcnn_mobilenet_v3_large_320_fpn weights=FasterRCNN_MobileNet_V3_Large_320_FPN_Weights.COCO_V1 seed=42 epochs=5
+pretrained_weights_sha256=907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5
+epoch=1 step=1/912 loss=3.133971 elapsed_s=2.3
+epoch=1 step=50/912 loss=0.947644 elapsed_s=4.6
+epoch=1 step=100/912 loss=1.615757 elapsed_s=6.9
+epoch=1 step=150/912 loss=0.221773 elapsed_s=9.2
+epoch=1 step=200/912 loss=1.207132 elapsed_s=11.8
+epoch=1 step=250/912 loss=1.140681 elapsed_s=14.2
+epoch=1 step=300/912 loss=0.615404 elapsed_s=16.6
+epoch=1 step=350/912 loss=0.473113 elapsed_s=18.9
+epoch=1 step=400/912 loss=1.306433 elapsed_s=21.3
+epoch=1 step=450/912 loss=1.647406 elapsed_s=23.6
+epoch=1 step=500/912 loss=0.795037 elapsed_s=25.9
+epoch=1 step=550/912 loss=0.179566 elapsed_s=28.3
+epoch=1 step=600/912 loss=0.613918 elapsed_s=30.6
+epoch=1 step=650/912 loss=0.556888 elapsed_s=33.0
+epoch=1 step=700/912 loss=0.426418 elapsed_s=35.2
+epoch=1 step=750/912 loss=0.101930 elapsed_s=37.6
+epoch=1 step=800/912 loss=0.122278 elapsed_s=39.8
+epoch=1 step=850/912 loss=0.281170 elapsed_s=42.0
+epoch=1 step=900/912 loss=1.529646 elapsed_s=44.3
+epoch=1 step=912/912 loss=0.623451 elapsed_s=44.9
+epoch=1 mean_train_loss=0.929251 components={'loss_classifier': 0.38417385479133054, 'loss_box_reg': 0.340623842075027, 'loss_objectness': 0.16408972130126417, 'loss_rpn_box_reg': 0.040363586891121565}
+epoch=2 step=1/912 loss=1.018409 elapsed_s=0.0
+epoch=2 step=50/912 loss=1.304446 elapsed_s=2.4
+epoch=2 step=100/912 loss=0.153106 elapsed_s=4.7
+epoch=2 step=150/912 loss=1.472458 elapsed_s=7.1
+epoch=2 step=200/912 loss=1.018646 elapsed_s=9.4
+epoch=2 step=250/912 loss=1.001471 elapsed_s=11.7
+epoch=2 step=300/912 loss=1.224046 elapsed_s=14.1
+epoch=2 step=350/912 loss=0.187797 elapsed_s=16.5
+epoch=2 step=400/912 loss=1.160460 elapsed_s=18.9
+epoch=2 step=450/912 loss=1.702039 elapsed_s=21.3
+epoch=2 step=500/912 loss=0.348680 elapsed_s=23.7
+epoch=2 step=550/912 loss=0.086231 elapsed_s=26.0
+epoch=2 step=600/912 loss=1.403253 elapsed_s=28.4
+epoch=2 step=650/912 loss=0.851157 elapsed_s=30.8
+epoch=2 step=700/912 loss=0.212806 elapsed_s=33.3
+epoch=2 step=750/912 loss=0.217146 elapsed_s=35.7
+epoch=2 step=800/912 loss=0.746227 elapsed_s=38.1
+epoch=2 step=850/912 loss=1.608963 elapsed_s=40.5
+epoch=2 step=900/912 loss=0.217740 elapsed_s=42.9
+epoch=2 step=912/912 loss=0.014033 elapsed_s=43.5
+epoch=2 mean_train_loss=0.834628 components={'loss_classifier': 0.3393947381583418, 'loss_box_reg': 0.32650843062155965, 'loss_objectness': 0.13375146453893794, 'loss_rpn_box_reg': 0.03497361077380016}
+epoch=3 step=1/912 loss=0.386844 elapsed_s=0.0
+epoch=3 step=50/912 loss=0.183890 elapsed_s=2.4
+epoch=3 step=100/912 loss=1.450991 elapsed_s=4.8
+epoch=3 step=150/912 loss=0.758173 elapsed_s=7.1
+epoch=3 step=200/912 loss=0.295566 elapsed_s=9.4
+epoch=3 step=250/912 loss=0.834580 elapsed_s=11.6
+epoch=3 step=300/912 loss=0.110867 elapsed_s=13.9
+epoch=3 step=350/912 loss=0.383285 elapsed_s=16.2
+epoch=3 step=400/912 loss=0.659956 elapsed_s=18.4
+epoch=3 step=450/912 loss=0.180450 elapsed_s=20.7
+epoch=3 step=500/912 loss=0.277394 elapsed_s=23.0
+epoch=3 step=550/912 loss=0.579646 elapsed_s=25.2
+epoch=3 step=600/912 loss=1.088468 elapsed_s=27.4
+epoch=3 step=650/912 loss=1.395742 elapsed_s=29.7
+epoch=3 step=700/912 loss=0.358260 elapsed_s=31.9
+epoch=3 step=750/912 loss=0.223671 elapsed_s=34.1
+epoch=3 step=800/912 loss=1.063211 elapsed_s=36.5
+epoch=3 step=850/912 loss=0.609134 elapsed_s=38.8
+epoch=3 step=900/912 loss=0.415366 elapsed_s=41.0
+epoch=3 step=912/912 loss=0.568788 elapsed_s=41.6
+epoch=3 mean_train_loss=0.806536 components={'loss_classifier': 0.32601169714389633, 'loss_box_reg': 0.3199023027400631, 'loss_objectness': 0.12687658860037723, 'loss_rpn_box_reg': 0.033745330150579095}
+epoch=4 step=1/912 loss=0.220010 elapsed_s=0.0
+epoch=4 step=50/912 loss=0.141639 elapsed_s=2.3
+epoch=4 step=100/912 loss=1.455299 elapsed_s=4.5
+epoch=4 step=150/912 loss=1.006605 elapsed_s=6.7
+epoch=4 step=200/912 loss=1.255437 elapsed_s=9.0
+epoch=4 step=250/912 loss=0.939520 elapsed_s=11.3
+epoch=4 step=300/912 loss=0.540248 elapsed_s=13.6
+epoch=4 step=350/912 loss=1.420453 elapsed_s=15.8
+epoch=4 step=400/912 loss=0.613912 elapsed_s=18.0
+epoch=4 step=450/912 loss=0.498542 elapsed_s=20.3
+epoch=4 step=500/912 loss=0.866971 elapsed_s=22.5
+epoch=4 step=550/912 loss=1.339401 elapsed_s=24.7
+epoch=4 step=600/912 loss=1.052310 elapsed_s=27.1
+epoch=4 step=650/912 loss=0.557415 elapsed_s=29.3
+epoch=4 step=700/912 loss=1.239501 elapsed_s=31.6
+epoch=4 step=750/912 loss=0.206821 elapsed_s=33.8
+epoch=4 step=800/912 loss=0.990328 elapsed_s=36.1
+epoch=4 step=850/912 loss=0.100376 elapsed_s=38.4
+epoch=4 step=900/912 loss=0.922585 elapsed_s=40.7
+epoch=4 step=912/912 loss=1.084678 elapsed_s=41.2
+epoch=4 mean_train_loss=0.783035 components={'loss_classifier': 0.31559074115469693, 'loss_box_reg': 0.3122709191482723, 'loss_objectness': 0.12219190199679711, 'loss_rpn_box_reg': 0.032981055946182}
+epoch=5 step=1/912 loss=0.094930 elapsed_s=0.0
+epoch=5 step=50/912 loss=0.625606 elapsed_s=2.3
+epoch=5 step=100/912 loss=1.052312 elapsed_s=4.5
+epoch=5 step=150/912 loss=0.470019 elapsed_s=6.7
+epoch=5 step=200/912 loss=1.169442 elapsed_s=9.0
+epoch=5 step=250/912 loss=1.445321 elapsed_s=11.3
+epoch=5 step=300/912 loss=1.368552 elapsed_s=13.5
+epoch=5 step=350/912 loss=1.178866 elapsed_s=15.8
+epoch=5 step=400/912 loss=0.392093 elapsed_s=18.0
+epoch=5 step=450/912 loss=1.110204 elapsed_s=20.3
+epoch=5 step=500/912 loss=0.140699 elapsed_s=22.6
+epoch=5 step=550/912 loss=0.768276 elapsed_s=24.9
+epoch=5 step=600/912 loss=0.458100 elapsed_s=27.2
+epoch=5 step=650/912 loss=0.312947 elapsed_s=29.6
+epoch=5 step=700/912 loss=0.056098 elapsed_s=31.9
+epoch=5 step=750/912 loss=0.964664 elapsed_s=34.3
+epoch=5 step=800/912 loss=1.081198 elapsed_s=36.7
+epoch=5 step=850/912 loss=1.247464 elapsed_s=39.0
+epoch=5 step=900/912 loss=0.153165 elapsed_s=41.3
+epoch=5 step=912/912 loss=0.231871 elapsed_s=41.9
+epoch=5 mean_train_loss=0.767163 components={'loss_classifier': 0.30600855945305194, 'loss_box_reg': 0.3094170307872805, 'loss_objectness': 0.11922767529878847, 'loss_rpn_box_reg': 0.03250943539307085}
+checkpoint=results\fasterrcnn_baseline\model.pt sha256=44b95c92fadac59620390addbd2d866fe978f5e8521a5786dafb5db2f172cc3f
+train_diagnostics={"metrics": {"inflammatory-cells": {"0.4": {"fn": 457, "fp": 244, "precision": 0.42042755344418054, "recall": 0.27917981072555204, "tp": 177}, "0.9": {"fn": 633, "fp": 0, "precision": 1.0, "recall": 0.0015772870662460567, "tp": 1}}, "lymphocytes": {"0.4": {"fn": 240, "fp": 69, "precision": 0.6349206349206349, "recall": 0.3333333333333333, "tp": 120}, "0.9": {"fn": 359, "fp": 0, "precision": 1.0, "recall": 0.002777777777777778, "tp": 1}}, "monocytes": {"0.4": {"fn": 199, "fp": 157, "precision": 0.3232758620689655, "recall": 0.2737226277372263, "tp": 75}, "0.9": {"fn": 274, "fp": 0, "precision": 0.0, "recall": 0.0, "tp": 0}}}, "patches": 57, "scope": "train_patches_only"}
+finished_utc=2026-12-06T11:03:13.803188+00:00 total_seconds=215.1
+status=completed

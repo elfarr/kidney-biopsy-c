@@ -1,0 +1,22 @@
+{
+  "description": "Two-class torchvision Faster R-CNN baseline on all 57 locked MONKEY train cases",
+  "model": "fasterrcnn_mobilenet_v3_large_320_fpn",
+  "weights": "FasterRCNN_MobileNet_V3_Large_320_FPN_Weights.COCO_V1",
+  "weights_sha256": "907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5",
+  "num_classes_including_background": 3,
+  "seed": 42,
+  "epochs": 5,
+  "batch_size": 1,
+  "learning_rate": 0.001,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "trainable_backbone_layers": 0,
+  "image_size_px": 320,
+  "min_box_side_px": 4,
+  "rpn_pre_nms_top_n_train": 1000,
+  "rpn_post_nms_top_n_train": 512,
+  "box_batch_size_per_image": 256,
+  "box_detections_per_img": 300,
+  "evaluation_patches_per_case": 1,
+  "score_thresholds": [0.4, 0.9]
+}

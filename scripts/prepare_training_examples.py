@@ -34,7 +34,7 @@ def positive_int(value: object, name: str) -> int:
     return value
 
 
-def load_settings(path: Path) -> tuple[dict, str, str]:
+def load_settings(path: Path, case_id: str | None = None) -> tuple[dict, str, str]:
     config_bytes = path.read_bytes()
     config = json.loads(config_bytes)
     positive_int(config["seed"], "seed")
@@ -54,7 +54,11 @@ def load_settings(path: Path) -> tuple[dict, str, str]:
     train_ids = set(json.loads(split_bytes)["train"])
     if not set(ids) <= train_ids:
         raise ValueError(f"Only train cases are allowed: {sorted(set(ids) - train_ids)}")
+    if case_id is not None and case_id not in ids:
+        raise ValueError(f"Case {case_id} is absent from {path}")
     for item in cases:
+        if case_id is not None and item["id"] != case_id:
+            continue
         yaml_path = ROOT / item["training_yaml"]
         pairs = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))["training"]
         if len(pairs) != 1:
@@ -64,6 +68,44 @@ def load_settings(path: Path) -> tuple[dict, str, str]:
             if not source.is_file() or item["id"] not in source.name:
                 raise ValueError(f"{item['id']}: missing or mismatched {role}: {source}")
     return config, sha256(config_bytes).hexdigest(), sha256(split_bytes).hexdigest()
+
+
+def cache_key(item: dict, config: dict) -> str:
+    """Key one archive to its sampler settings, annotation and WSI identity."""
+    yaml_path = ROOT / item["training_yaml"]
+    pair = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))["training"][0]
+    slide = Path(pair["wsi"]["path"])
+    annotation = Path(pair["wsa"]["path"])
+    identity = {
+        "case_id": item["id"],
+        "training_yaml": item["training_yaml"],
+        "yaml_sha256": sha256(yaml_path.read_bytes()).hexdigest(),
+        "annotation_sha256": sha256(annotation.read_bytes()).hexdigest(),
+        "slide_size": slide.stat().st_size,
+        "slide_mtime_ns": slide.stat().st_mtime_ns,
+        "settings": {name: config[name] for name in (
+            "seed", "batch_size", "batches_per_case", "patch_size_px", "spacing_um_per_px"
+        )},
+        "official_notebook_sha256": NOTEBOOK_SHA256,
+    }
+    return sha256(json.dumps(identity, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def export_or_reuse_case(item: dict, config: dict, output_dir: Path) -> dict:
+    key = cache_key(item, config)
+    metadata = output_dir / f"{item['id']}.json"
+    if metadata.is_file():
+        cached = json.loads(metadata.read_text(encoding="utf-8"))
+        entry = cached.get("entry")
+        if cached.get("cache_key") == key and entry and entry.get("case_id") == item["id"]:
+            archive = ROOT / entry["archive"]
+            if archive.is_file() and sha256(archive.read_bytes()).hexdigest() == entry["archive_sha256"]:
+                print(f"reused {item['id']}: {entry['patches']} patches", flush=True)
+                return entry
+    entry = export_case(item, config, output_dir)
+    metadata.write_text(json.dumps({"cache_key": key, "entry": entry}, indent=2) + "\n", encoding="utf-8")
+    print(f"exported {item['id']}: {entry['patches']} patches", flush=True)
+    return entry
 
 
 def iterator_config(yaml_path: Path, config: dict) -> dict:
@@ -147,11 +189,16 @@ def export_case(item: dict, config: dict, output_dir: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--case-id", help="Export one available case without writing a partial summary")
     args = parser.parse_args()
-    config, config_hash, split_hash = load_settings(args.config)
+    config, config_hash, split_hash = load_settings(args.config, args.case_id)
     output_dir = ROOT / "results" / "training_examples"
     output_dir.mkdir(parents=True, exist_ok=True)
-    cases = [export_case(item, config, output_dir) for item in config["cases"]]
+    if args.case_id is not None:
+        item = next(item for item in config["cases"] if item["id"] == args.case_id)
+        print(json.dumps(export_or_reuse_case(item, config, output_dir), ensure_ascii=False))
+        return
+    cases = [export_or_reuse_case(item, config, output_dir) for item in config["cases"]]
     summary = {
         "config": str(args.config.resolve()),
         "config_sha256": config_hash,

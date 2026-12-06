@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 
 .venv/
+.venv-train/
 venv/
 env/
 
