@@ -10,12 +10,34 @@ import json
 from math import ceil, isfinite
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 import tifffile
 
 
 Point = tuple[float, float]
 CLASSES = ("lymphocytes", "monocytes")
+
+
+def inside_roi(points, polygon) -> np.ndarray:
+    """Return membership in a level-0 pixel polygon, including its boundary."""
+    vertices = np.asarray(polygon, dtype=float)
+    if (vertices.ndim != 2 or vertices.shape[1] != 2 or len(vertices) < 3
+            or not np.isfinite(vertices).all()):
+        raise ValueError("Expected a finite ROI polygon with at least three vertices")
+    x, y = np.asarray(points, dtype=float).reshape(-1, 2).T
+    inside = np.zeros(len(x), dtype=bool)
+    boundary = np.zeros_like(inside)
+    ax, ay = vertices[-1]
+    for bx, by in vertices:
+        dx, dy = bx - ax, by - ay
+        cross = (x - ax) * dy - (y - ay) * dx
+        boundary |= ((cross == 0) & (x >= min(ax, bx)) & (x <= max(ax, bx))
+                     & (y >= min(ay, by)) & (y <= max(ay, by)))
+        if dy != 0:
+            inside ^= ((ay > y) != (by > y)) & ((cross < 0) if dy > 0 else (cross > 0))
+        ax, ay = bx, by
+    return inside | boundary
 
 
 def image_size(tiff_path: Path) -> tuple[int, int]:

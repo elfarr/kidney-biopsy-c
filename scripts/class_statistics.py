@@ -94,7 +94,7 @@ def make_report(rows: list[dict], summary: dict) -> str:
         "[`annotations/json_pixel/`](https://monkey-training.s3.amazonaws.com/?list-type=2&prefix=annotations%2Fjson_pixel%2F&max-keys=1000) "
         f"и закреплённому [разделению случаев](../configs/splits/monkey_public_v1.json). "
         f"Включено случаев: {len(rows)} из [таблицы сканов](scan_mapping.md). "
-        "Считаются записи `points` в JSON внутри размеченных ROI, а не клетки на всей площади WSI. "
+        "Подсчёт включает все записи `points` в JSON, в том числе метки за границами полигонов ROI. "
         "Локальные TIFF для подсчёта не нужны; скачанные JSON хранятся в игнорируемом Git каталоге `results/class_statistics/json_pixel/`.",
         "",
         "## Баланс классов",

@@ -18,7 +18,7 @@ import requests
 from PIL import Image, ImageDraw
 import yaml
 
-from load_case import image_size, load_image_region, load_pixel_points
+from load_case import image_size, inside_roi, load_image_region, load_pixel_points
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -151,7 +151,8 @@ def official_converter(cache_dir: Path):
     return module.dot2polygon
 
 
-def slide_patch(slide: Path, points: dict[str, list[tuple[float, float]]], output: Path) -> dict:
+def slide_patch(slide: Path, points: dict[str, list[tuple[float, float]]], output: Path,
+                rois: dict[str, list]) -> dict:
     width, height = image_size(slide)
     counts = {name: len(values) for name, values in points.items()}
     in_bounds = {
@@ -161,7 +162,14 @@ def slide_patch(slide: Path, points: dict[str, list[tuple[float, float]]], outpu
     if counts != in_bounds:
         raise ValueError(f"Annotation coordinates outside slide: {counts}, {in_bounds}")
 
-    bins = Counter((int(x) // 512, int(y) // 512) for values in points.values() for x, y in values)
+    roi_points = {}
+    for name, values in points.items():
+        if not rois[name]:
+            raise ValueError(f"No annotated ROI for {name}")
+        masks = [inside_roi(values, roi["polygon"]) for roi in rois[name]]
+        roi_points[name] = [point for point, flags in zip(values, zip(*masks)) if any(flags)]
+    in_roi = {name: len(values) for name, values in roi_points.items()}
+    bins = Counter((int(x) // 512, int(y) // 512) for values in roi_points.values() for x, y in values)
     if not bins:
         raise ValueError("No annotated points")
     bx, by = bins.most_common(1)[0][0]
@@ -173,7 +181,7 @@ def slide_patch(slide: Path, points: dict[str, list[tuple[float, float]]], outpu
     draw = ImageDraw.Draw(overlay)
     visible = {}
     for name, color in (("lymphocytes", "#00ffff"), ("monocytes", "#ff3333")):
-        selected = [(x - x0, y - y0) for x, y in points[name] if x0 <= x < x1 and y0 <= y < y1]
+        selected = [(x - x0, y - y0) for x, y in roi_points[name] if x0 <= x < x1 and y0 <= y < y1]
         visible[name] = len(selected)
         for x, y in selected:
             draw.ellipse((x - 4, y - 4, x + 4, y + 4), outline=color, width=2)
@@ -182,7 +190,8 @@ def slide_patch(slide: Path, points: dict[str, list[tuple[float, float]]], outpu
     comparison.paste(overlay, (crop.width, 0))
     output.parent.mkdir(parents=True, exist_ok=True)
     comparison.save(output)
-    return {"dimensions": [width, height], "counts": counts, "in_bounds": in_bounds, "crop": [x0, y0, x1, y1], "visible": visible}
+    return {"dimensions": [width, height], "counts": counts, "in_bounds": in_bounds,
+            "in_roi": in_roi, "crop": [x0, y0, x1, y1], "visible": visible}
 
 
 def main() -> None:
@@ -220,13 +229,14 @@ def main() -> None:
     print(f"training config: {config_path}", flush=True)
 
     dimensions = image_size(slide)
-    points = {
-        name: load_pixel_points(data_dir / "annotations" / f"{sample_id}_{name}.json", expected_class=name, dimensions=dimensions)
-        for name in ("lymphocytes", "monocytes")
-    }
+    points, rois = {}, {}
+    for name in ("lymphocytes", "monocytes"):
+        annotation = data_dir / "annotations" / f"{sample_id}_{name}.json"
+        points[name] = load_pixel_points(annotation, expected_class=name, dimensions=dimensions)
+        rois[name] = json.loads(annotation.read_bytes())["rois"]
     result_dir = PROJECT_ROOT / "results" / "monkey_sample"
     preview = result_dir / f"{sample_id}_comparison.png"
-    result = slide_patch(slide, points, preview)
+    result = slide_patch(slide, points, preview, rois)
     result.update({"sample_id": sample_id, "slide": str(slide), "config": str(config_path), "preview": str(preview)})
     summary = result_dir / f"{sample_id}_summary.json"
     summary.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
