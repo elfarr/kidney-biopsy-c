@@ -1,0 +1,16 @@
+{
+  "description": "Full ROI validation of the horizontal-flip experiment, using the baseline evaluation protocol",
+  "training_config": "configs/fasterrcnn_horizontal_flip.json",
+  "training_config_sha256": "9923557adc3d6eea0ff0946d34a6295a949f291e6dc49d3a10aeef6b2d0c32d8",
+  "checkpoint": "results/fasterrcnn_horizontal_flip/model.pt",
+  "checkpoint_sha256": "b3a33f28f02515591d8ce295d2d26ea5717b4284842152b6af18109da069a521",
+  "split": "configs/splits/monkey_public_v1.json",
+  "split_sha256": "b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9",
+  "official_commit": "39ac881a2877e5f3ecab99b1ae6993bbe38f837b",
+  "level0_spacing_um_per_px": 0.24199951445730394,
+  "model_patch_size_px": 128,
+  "model_spacing_um_per_px": 0.5,
+  "tile_stride_fraction": 0.75,
+  "minimum_model_score": 0.01,
+  "remove_downloaded_slide_after_prediction": true
+}

@@ -1,0 +1,89 @@
+started_utc=2026-12-11T21:27:33.585602+00:00 config_sha256=ef0d3d09aa74ab77583e6fbbb004e5bb520d4deab4de0f9d1bdde0e56f9443f3
+validation_cases=['A_P000005', 'A_P000018', 'A_P000024', 'A_P000036', 'B_P000010', 'B_P000011', 'B_P000017', 'C_P000030', 'C_P000038', 'C_P000040', 'D_P000012', 'D_P000016'] split_sha256=b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9 checkpoint_sha256=44b95c92fadac59620390addbd2d866fe978f5e8521a5786dafb5db2f172cc3f
+device=NVIDIA GeForce RTX 4060 torch=2.15.0+cu132
+case=A_P000005 tiles=295 roi_area_px2=8434023.9
+case=A_P000005 tile=100/295 elapsed_s=3.2
+case=A_P000005 tile=200/295 elapsed_s=5.7
+case=A_P000005 tile=295/295 elapsed_s=8.0
+case=A_P000005 predictions={'lymphocytes': 2112, 'monocytes': 3041, 'inflammatory-cells': 5153} seconds=8.0
+case=A_P000005 slide_cache_removed=true
+complete_cases=1/12
+started_utc=2026-12-11T21:28:21.894162+00:00 config_sha256=ef0d3d09aa74ab77583e6fbbb004e5bb520d4deab4de0f9d1bdde0e56f9443f3
+validation_cases=['A_P000005', 'A_P000018', 'A_P000024', 'A_P000036', 'B_P000010', 'B_P000011', 'B_P000017', 'C_P000030', 'C_P000038', 'C_P000040', 'D_P000012', 'D_P000016'] split_sha256=b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9 checkpoint_sha256=44b95c92fadac59620390addbd2d866fe978f5e8521a5786dafb5db2f172cc3f
+device=NVIDIA GeForce RTX 4060 torch=2.15.0+cu132
+case=A_P000005 cached=true
+case=A_P000018 tiles=595 roi_area_px2=20295924.3
+case=A_P000018 tile=100/595 elapsed_s=2.9
+case=A_P000018 tile=200/595 elapsed_s=5.1
+case=A_P000018 tile=300/595 elapsed_s=7.5
+case=A_P000018 tile=400/595 elapsed_s=9.9
+case=A_P000018 tile=500/595 elapsed_s=12.3
+case=A_P000018 tile=595/595 elapsed_s=14.5
+case=A_P000018 predictions={'lymphocytes': 4172, 'monocytes': 6951, 'inflammatory-cells': 11123} seconds=14.6
+case=A_P000018 slide_cache_removed=true
+case=A_P000024 tiles=177 roi_area_px2=5268338.6
+case=A_P000024 tile=100/177 elapsed_s=2.6
+case=A_P000024 tile=177/177 elapsed_s=4.5
+case=A_P000024 predictions={'lymphocytes': 2549, 'monocytes': 2233, 'inflammatory-cells': 4782} seconds=4.5
+case=A_P000024 slide_cache_removed=true
+case=A_P000036 tiles=541 roi_area_px2=18416001.5
+case=A_P000036 tile=100/541 elapsed_s=2.6
+case=A_P000036 tile=200/541 elapsed_s=4.9
+case=A_P000036 tile=300/541 elapsed_s=7.2
+case=A_P000036 tile=400/541 elapsed_s=9.5
+case=A_P000036 tile=500/541 elapsed_s=11.9
+case=A_P000036 tile=541/541 elapsed_s=12.8
+case=A_P000036 predictions={'lymphocytes': 1530, 'monocytes': 4130, 'inflammatory-cells': 5660} seconds=12.9
+case=A_P000036 slide_cache_removed=true
+case=B_P000010 tiles=120 roi_area_px2=3480794.9
+case=B_P000010 tile=100/120 elapsed_s=2.6
+case=B_P000010 tile=120/120 elapsed_s=3.1
+case=B_P000010 predictions={'lymphocytes': 724, 'monocytes': 1342, 'inflammatory-cells': 2066} seconds=3.2
+case=B_P000010 slide_cache_removed=true
+case=B_P000011 tiles=128 roi_area_px2=4084893.5
+case=B_P000011 tile=100/128 elapsed_s=6.1
+case=B_P000011 tile=128/128 elapsed_s=7.4
+case=B_P000011 predictions={'lymphocytes': 1547, 'monocytes': 1615, 'inflammatory-cells': 3162} seconds=7.5
+case=B_P000011 slide_cache_removed=true
+case=B_P000017 tiles=180 roi_area_px2=5838306.0
+case=B_P000017 tile=100/180 elapsed_s=5.1
+case=B_P000017 tile=180/180 elapsed_s=9.4
+case=B_P000017 predictions={'lymphocytes': 1007, 'monocytes': 1981, 'inflammatory-cells': 2988} seconds=9.4
+case=B_P000017 slide_cache_removed=true
+case=C_P000030 tiles=442 roi_area_px2=14808496.7
+case=C_P000030 tile=100/442 elapsed_s=4.8
+case=C_P000030 tile=200/442 elapsed_s=9.2
+case=C_P000030 tile=300/442 elapsed_s=14.0
+case=C_P000030 tile=400/442 elapsed_s=19.3
+case=C_P000030 tile=442/442 elapsed_s=22.3
+case=C_P000030 predictions={'lymphocytes': 1907, 'monocytes': 4911, 'inflammatory-cells': 6818} seconds=22.4
+case=C_P000030 slide_cache_removed=true
+case=C_P000038 tiles=377 roi_area_px2=11547588.0
+case=C_P000038 tile=100/377 elapsed_s=4.9
+case=C_P000038 tile=200/377 elapsed_s=10.7
+case=C_P000038 tile=300/377 elapsed_s=16.6
+case=C_P000038 tile=377/377 elapsed_s=45.2
+case=C_P000038 predictions={'lymphocytes': 2433, 'monocytes': 3837, 'inflammatory-cells': 6270} seconds=45.3
+case=C_P000038 slide_cache_removed=true
+case=C_P000040 tiles=194 roi_area_px2=6043216.6
+case=C_P000040 tile=100/194 elapsed_s=25.1
+case=C_P000040 tile=194/194 elapsed_s=30.2
+case=C_P000040 predictions={'lymphocytes': 2002, 'monocytes': 2483, 'inflammatory-cells': 4485} seconds=30.3
+case=C_P000040 slide_cache_removed=true
+case=D_P000012 tiles=223 roi_area_px2=7419575.2
+case=D_P000012 tile=100/223 elapsed_s=138.7
+case=D_P000012 tile=200/223 elapsed_s=173.5
+case=D_P000012 tile=223/223 elapsed_s=174.7
+case=D_P000012 predictions={'lymphocytes': 1149, 'monocytes': 2434, 'inflammatory-cells': 3583} seconds=174.7
+case=D_P000012 slide_cache_removed=true
+case=D_P000016 tiles=331 roi_area_px2=10767520.0
+case=D_P000016 tile=100/331 elapsed_s=129.8
+case=D_P000016 tile=200/331 elapsed_s=164.4
+case=D_P000016 tile=300/331 elapsed_s=171.1
+case=D_P000016 tile=331/331 elapsed_s=172.6
+case=D_P000016 predictions={'lymphocytes': 1650, 'monocytes': 4128, 'inflammatory-cells': 5778} seconds=172.8
+case=D_P000016 slide_cache_removed=true
+complete_cases=12/12
+official_evaluator_completed=true metrics_sha256=f8e3be2aff7bbefc33617b53623cb6b4e5a2e64de454d29c10af8bfa3452444c
+aggregated_metrics={"inflammatory-cells": {"froc_score": 0.06763671250399744, "presicion_threshold=0_4": 0.2750579027234247, "presicion_threshold=0_9": 0.7, "recall_threshold=0_4": 0.36712503997441637, "recall_threshold=0_9": 0.005223323739473404}, "lymphocytes": {"froc_score": 0.15122453402687475, "presicion_threshold=0_4": 0.46847228099873045, "presicion_threshold=0_9": 0.8714285714285714, "recall_threshold=0_4": 0.35988296488946686, "recall_threshold=0_9": 0.009915474642392718}, "monocytes": {"froc_score": 0.04382161659956643, "presicion_threshold=0_4": 0.12828736369467608, "presicion_threshold=0_9": 0, "recall_threshold=0_4": 0.3096934035305048, "recall_threshold=0_9": 0.0}}
+status=completed

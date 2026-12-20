@@ -1,0 +1,8 @@
+{
+  "description": "One-change experiment: random horizontal flip of training patches",
+  "base_config": "configs/fasterrcnn_baseline.json",
+  "base_config_sha256": "e49b502a6105b6307d36260ef3d333d2eb8a9151e3a62cfefeafee1328509fb8",
+  "horizontal_flip_probability": 0.5,
+  "output_dir": "results/fasterrcnn_horizontal_flip",
+  "log_path": "docs/fasterrcnn_horizontal_flip.log"
+}

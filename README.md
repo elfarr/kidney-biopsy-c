@@ -42,6 +42,13 @@ MONKEY содержит изображения биопсий трансплан
 - [Списки train/validation/test по случаям](configs/splits/monkey_public_v1.json) и [правило разделения](docs/case_splits.md)
 - [Число меток по случаям и дисбаланс классов](docs/class_statistics.md)
 - [Faster R-CNN baseline: 57 train случаев, метрики и журнал запуска](docs/fasterrcnn_baseline.md)
+- [Faster R-CNN: метрики на 12 validation-случаях](docs/fasterrcnn_validation.md)
+- [Разбор пропусков и ложных срабатываний](docs/error_analysis.md)
+- [Эксперимент: горизонтальное отражение обучающих патчей](docs/fasterrcnn_horizontal_flip.md)
+- [Сравнение baseline и эксперимента на 12 validation-случаях](docs/fasterrcnn_comparison.md)
+- [Метрики и матрица ошибок лимфоцит/моноцит](docs/classification_metrics.md)
+- [Промежуточный результат с хешами артефактов](docs/interim_result.md)
+- [Черновик раздела «Эксперименты»](docs/experiments_draft.md)
 - [Проверка файлов и числа случаев](docs/data_structure.md#проверка-локального-набора)
 
 ### Лицензия

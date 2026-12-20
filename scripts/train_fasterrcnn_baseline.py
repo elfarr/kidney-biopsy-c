@@ -30,6 +30,7 @@ from evaluate_predictions import match_coordinates
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "fasterrcnn_baseline.json"
+IMPROVED_CONFIG = ROOT / "configs" / "fasterrcnn_horizontal_flip.json"
 PATCH_CONFIG = ROOT / "configs" / "training_full.json"
 SPLIT = ROOT / "configs" / "splits" / "monkey_public_v1.json"
 PREPARED = ROOT / "results" / "training_examples" / "summary.json"
@@ -47,9 +48,11 @@ def active_boxes(target: np.ndarray) -> np.ndarray:
 
 
 class Patches(Dataset):
-    def __init__(self, case_entries: list[dict]):
+    def __init__(self, case_entries: list[dict], horizontal_flip_probability: float = 0.0):
         self.samples: list[tuple[str, np.ndarray, np.ndarray]] = []
         self.box_counts = {name: 0 for name in CLASSES.values()}
+        self.horizontal_flip_probability = horizontal_flip_probability
+        self.augment = True
         for entry in case_entries:
             path = ROOT / entry["archive"]
             if sha256(path.read_bytes()).hexdigest() != entry["archive_sha256"]:
@@ -76,6 +79,14 @@ class Patches(Dataset):
         active = active_boxes(target)
         boxes = torch.from_numpy(target[active, :4].astype(np.float32))
         labels = torch.from_numpy(target[active, 4].astype(np.int64))
+        flip = (self.augment and self.horizontal_flip_probability > 0
+                and torch.rand(()).item() < self.horizontal_flip_probability)
+        if flip:
+            image = image[:, ::-1, :]
+            if boxes.numel():
+                original_x = boxes[:, [0, 2]].clone()
+                boxes[:, 0] = image.shape[1] - original_x[:, 1]
+                boxes[:, 2] = image.shape[1] - original_x[:, 0]
         if boxes.numel() and (torch.any(boxes[:, 2:] <= boxes[:, :2]) or torch.any(boxes < 0)):
             raise ValueError(f"Invalid boxes in patch {index}")
         tensor = torch.from_numpy(np.ascontiguousarray(image.transpose(2, 0, 1))).float().div_(255)
@@ -86,7 +97,7 @@ def collate(batch: list[tuple[torch.Tensor, dict]]) -> tuple[list[torch.Tensor],
     return [item[0] for item in batch], [item[1] for item in batch]
 
 
-def load_inputs(config: dict) -> tuple[Patches, dict]:
+def load_inputs(config: dict, run_config_path: Path) -> tuple[Patches, dict]:
     split_bytes = SPLIT.read_bytes()
     train_ids = json.loads(split_bytes)["train"]
     if len(train_ids) != 57 or len(set(train_ids)) != 57:
@@ -108,11 +119,11 @@ def load_inputs(config: dict) -> tuple[Patches, dict]:
         raise ValueError("Patch preparation split checksum mismatch")
     if [item["case_id"] for item in entries] != train_ids:
         raise ValueError("Prepared archives must cover all 57 train cases in order")
-    dataset = Patches(entries)
+    dataset = Patches(entries, config.get("horizontal_flip_probability", 0.0))
     if len(dataset) != 912:
         raise ValueError(f"Expected 912 patches, got {len(dataset)}")
     provenance = {
-        "config_sha256": sha256(CONFIG.read_bytes()).hexdigest(),
+        "config_sha256": sha256(run_config_path.read_bytes()).hexdigest(),
         "split_sha256": sha256(split_bytes).hexdigest(),
         "patch_config_sha256": sha256(patch_config_bytes).hexdigest(),
         "prepared_summary_sha256": sha256(prepared_bytes).hexdigest(),
@@ -150,6 +161,7 @@ def build_model(config: dict) -> torch.nn.Module:
 
 def evaluate_train_patches(model: torch.nn.Module, dataset: Patches, config: dict, device: torch.device) -> dict:
     model.eval()
+    dataset.augment = False
     counts = {name: {str(t): {"tp": 0, "fp": 0, "fn": 0} for t in config["score_thresholds"]}
               for name in [*CLASSES.values(), "inflammatory-cells"]}
     if not 1 <= config["evaluation_patches_per_case"] <= 16 or len(dataset) % 16:
@@ -190,20 +202,42 @@ def evaluate_train_patches(model: torch.nn.Module, dataset: Patches, config: dic
     return {"scope": "train_patches_only", "patches": len(patch_indices), "metrics": counts}
 
 
+def load_run_config(path: Path) -> tuple[dict, Path, Path]:
+    baseline = json.loads(CONFIG.read_text(encoding="utf-8"))
+    if path.resolve() == CONFIG.resolve():
+        return baseline, OUTPUT, LOG
+    if path.resolve() != IMPROVED_CONFIG.resolve():
+        raise ValueError("Use a pinned training config")
+    experiment = json.loads(IMPROVED_CONFIG.read_text(encoding="utf-8"))
+    expected_keys = {"description", "base_config", "base_config_sha256",
+                     "horizontal_flip_probability", "output_dir", "log_path"}
+    if set(experiment) != expected_keys:
+        raise ValueError("Improved experiment must change only horizontal flip probability")
+    if experiment["base_config"] != str(CONFIG.relative_to(ROOT)).replace("\\", "/"):
+        raise ValueError("Unexpected baseline config path")
+    if sha256(CONFIG.read_bytes()).hexdigest() != experiment["base_config_sha256"]:
+        raise ValueError("Baseline config changed since the experiment was frozen")
+    if experiment["horizontal_flip_probability"] != 0.5:
+        raise ValueError("Expected the frozen 0.5 horizontal flip probability")
+    if (experiment["output_dir"] != "results/fasterrcnn_horizontal_flip"
+            or experiment["log_path"] != "docs/fasterrcnn_horizontal_flip.log"):
+        raise ValueError("Unexpected improved experiment output paths")
+    return ({**baseline, "horizontal_flip_probability": 0.5},
+            ROOT / experiment["output_dir"], ROOT / experiment["log_path"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     args = parser.parse_args()
-    config = json.loads(args.config.read_text(encoding="utf-8"))
-    if args.config.resolve() != CONFIG.resolve():
-        raise ValueError("Use the pinned baseline config")
+    config, output, log_path = load_run_config(args.config)
     if config["epochs"] < 1 or config["batch_size"] != 1:
         raise ValueError("Expected at least one epoch and batch size 1")
     if config["num_classes_including_background"] != 3 or config["score_thresholds"] != [0.4, 0.9]:
         raise ValueError("Expected two target classes and pinned score thresholds")
     if config["min_box_side_px"] != MIN_BOX_SIDE_PX:
         raise ValueError("Expected the MONKEY adapter minimum box side of 4 px")
-    dataset, provenance = load_inputs(config)
+    dataset, provenance = load_inputs(config, args.config)
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU unavailable; full baseline requires GPU")
     device = torch.device("cuda")
@@ -213,8 +247,8 @@ def main() -> None:
     torch.cuda.manual_seed_all(config["seed"])
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    log_file = LOG.open("w", encoding="utf-8")
+    output.mkdir(parents=True, exist_ok=True)
+    log_file = log_path.open("w", encoding="utf-8")
     started_utc = datetime.now(timezone.utc).isoformat()
     run_start = time.monotonic()
 
@@ -230,6 +264,7 @@ def main() -> None:
         log(f"provenance={json.dumps(provenance, sort_keys=True)}")
         log(f"train_cases=57 train_patches={len(dataset)} boxes={dataset.box_counts}")
         log(f"model={config['model']} weights={config['weights']} seed={config['seed']} epochs={config['epochs']}")
+        log(f"horizontal_flip_probability={config.get('horizontal_flip_probability', 0.0)}")
         model = build_model(config).to(device)
         log(f"pretrained_weights_sha256={config['weights_sha256']}")
         optimizer = torch.optim.SGD(
@@ -270,7 +305,7 @@ def main() -> None:
                       "seconds": time.monotonic() - epoch_start}
             history.append(record)
             log(f"epoch={epoch} mean_train_loss={record['train_loss']:.6f} components={record['loss_components']}")
-        checkpoint = OUTPUT / "model.pt"
+        checkpoint = output / "model.pt"
         torch.save({"model_state": model.cpu().state_dict(), "config": config,
                     "provenance": provenance, "history": history}, checkpoint)
         model.to(device)
@@ -285,7 +320,7 @@ def main() -> None:
                    "checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
                    "provenance": provenance, "gpu": torch.cuda.get_device_name(0),
                    "torch": torch.__version__, "torchvision": torchvision.__version__}
-        (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (output / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         log(f"train_diagnostics={json.dumps(diagnostics, sort_keys=True)}")
         log(f"finished_utc={summary['finished_utc']} total_seconds={summary['total_seconds']:.1f}")
         log("status=completed")
