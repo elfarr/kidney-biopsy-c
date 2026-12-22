@@ -1,0 +1,23 @@
+{
+    "lymphocytes": {
+        "froc_score": 0.15664282618118772,
+        "presicion_threshold=0_4": 0.4892839746712129,
+        "recall_threshold=0_4": 0.32656046814044215,
+        "presicion_threshold=0_9": 0.9285714285714286,
+        "recall_threshold=0_9": 0.0021131339401820547
+    },
+    "monocytes": {
+        "froc_score": 0.0445958501083927,
+        "presicion_threshold=0_4": 0.1265255850408689,
+        "recall_threshold=0_4": 0.3499535459894704,
+        "presicion_threshold=0_9": 0,
+        "recall_threshold=0_9": 0.0
+    },
+    "inflammatory-cells": {
+        "froc_score": 0.06628646555093629,
+        "presicion_threshold=0_4": 0.26478484313875894,
+        "recall_threshold=0_4": 0.36797782752371816,
+        "presicion_threshold=0_9": 0.9285714285714286,
+        "recall_threshold=0_9": 0.0013857797676153929
+    }
+}

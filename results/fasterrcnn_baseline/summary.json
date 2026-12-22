@@ -1,0 +1,136 @@
+{
+  "status": "completed",
+  "model": "fasterrcnn_mobilenet_v3_large_320_fpn",
+  "weights": "FasterRCNN_MobileNet_V3_Large_320_FPN_Weights.COCO_V1",
+  "started_utc": "2026-12-06T10:59:38.683996+00:00",
+  "finished_utc": "2026-12-06T11:03:13.803188+00:00",
+  "total_seconds": 215.11919000000034,
+  "train_cases": 57,
+  "train_patches": 912,
+  "train_boxes": {
+    "lymphocytes": 5280,
+    "monocytes": 4315
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.929251007090339,
+      "loss_components": {
+        "loss_classifier": 0.38417385479133054,
+        "loss_box_reg": 0.340623842075027,
+        "loss_objectness": 0.16408972130126417,
+        "loss_rpn_box_reg": 0.040363586891121565
+      },
+      "seconds": 44.85482730000058
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8346282437672479,
+      "loss_components": {
+        "loss_classifier": 0.3393947381583418,
+        "loss_box_reg": 0.32650843062155965,
+        "loss_objectness": 0.13375146453893794,
+        "loss_rpn_box_reg": 0.03497361077380016
+      },
+      "seconds": 43.49875830000019
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8065359194266708,
+      "loss_components": {
+        "loss_classifier": 0.32601169714389633,
+        "loss_box_reg": 0.3199023027400631,
+        "loss_objectness": 0.12687658860037723,
+        "loss_rpn_box_reg": 0.033745330150579095
+      },
+      "seconds": 41.61541119999947
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7830346181576157,
+      "loss_components": {
+        "loss_classifier": 0.31559074115469693,
+        "loss_box_reg": 0.3122709191482723,
+        "loss_objectness": 0.12219190199679711,
+        "loss_rpn_box_reg": 0.032981055946182
+      },
+      "seconds": 41.192564400000265
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7671627003797575,
+      "loss_components": {
+        "loss_classifier": 0.30600855945305194,
+        "loss_box_reg": 0.3094170307872805,
+        "loss_objectness": 0.11922767529878847,
+        "loss_rpn_box_reg": 0.03250943539307085
+      },
+      "seconds": 41.863879100000304
+    }
+  ],
+  "train_diagnostics": {
+    "scope": "train_patches_only",
+    "patches": 57,
+    "metrics": {
+      "lymphocytes": {
+        "0.4": {
+          "tp": 120,
+          "fp": 69,
+          "fn": 240,
+          "precision": 0.6349206349206349,
+          "recall": 0.3333333333333333
+        },
+        "0.9": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 359,
+          "precision": 1.0,
+          "recall": 0.002777777777777778
+        }
+      },
+      "monocytes": {
+        "0.4": {
+          "tp": 75,
+          "fp": 157,
+          "fn": 199,
+          "precision": 0.3232758620689655,
+          "recall": 0.2737226277372263
+        },
+        "0.9": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 274,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "inflammatory-cells": {
+        "0.4": {
+          "tp": 177,
+          "fp": 244,
+          "fn": 457,
+          "precision": 0.42042755344418054,
+          "recall": 0.27917981072555204
+        },
+        "0.9": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 633,
+          "precision": 1.0,
+          "recall": 0.0015772870662460567
+        }
+      }
+    }
+  },
+  "checkpoint": "results\\fasterrcnn_baseline\\model.pt",
+  "checkpoint_sha256": "44b95c92fadac59620390addbd2d866fe978f5e8521a5786dafb5db2f172cc3f",
+  "provenance": {
+    "config_sha256": "e49b502a6105b6307d36260ef3d333d2eb8a9151e3a62cfefeafee1328509fb8",
+    "split_sha256": "b48dd23b1ef40ba3ca1397157386ea64623f048efe71c5a91baa883620ba42c9",
+    "patch_config_sha256": "d520df022115d8bec78452ab9dc80a59d8b1fde89691b35b1cad286d92d5596a",
+    "prepared_summary_sha256": "8a42da9cc2ce7810d61910d7d3d31430c4f2f5a396156c65d0256f2095145a41"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "torch": "2.15.0+cu132",
+  "torchvision": "0.29.2+cu132"
+}

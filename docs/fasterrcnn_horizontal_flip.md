@@ -13,8 +13,8 @@
 Из корня репозитория после подготовки [обучающих патчей](training_examples.md) и установки [окружения baseline](fasterrcnn_baseline.md):
 
 ```powershell
-.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_horizontal_flip.json
-.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_horizontal_flip_validation.json
+.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_horizontal_flip.json --run-dir results/reproductions/flip_1
+.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_horizontal_flip_validation.json --training-run-dir results/reproductions/flip_1 --output-dir results/reproductions/flip_1_validation
 ```
 
 Обучение и полная оценка 12 validation-случаев завершены 16 декабря 2026 года. Checkpoint SHA-256: `b3a33f28f02515591d8ce295d2d26ea5717b4284842152b6af18109da069a521`. [Таблица сравнения](fasterrcnn_comparison.md) показывает небольшое снижение главного FROC: `0,067637 → 0,066286`; baseline остаётся основной версией.

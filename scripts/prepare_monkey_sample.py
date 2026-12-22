@@ -40,6 +40,18 @@ def get(url: str, *, headers: dict[str, str] | None = None) -> requests.Response
     raise AssertionError("unreachable")
 
 
+def head(url: str) -> requests.Response:
+    for attempt in range(6):
+        try:
+            response = requests.head(url, timeout=30)
+            response.raise_for_status()
+            return response
+        except requests.RequestException:
+            if attempt == 5:
+                raise
+    raise AssertionError("unreachable")
+
+
 def download_small(key: str, target: Path) -> None:
     if target.is_file():
         return
@@ -51,10 +63,9 @@ def download_small(key: str, target: Path) -> None:
 
 def download_slide(key: str, target: Path, workers: int) -> None:
     url = S3_BASE + key
-    head = requests.head(url, timeout=30)
-    head.raise_for_status()
-    expected = int(head.headers["Content-Length"])
-    etag = head.headers.get("ETag", "").strip('"')
+    response = head(url)
+    expected = int(response.headers["Content-Length"])
+    etag = response.headers.get("ETag", "").strip('"')
     if target.is_file() and target.stat().st_size == expected:
         verify_etag(target, etag)
         print(f"slide already complete: {expected} bytes", flush=True)

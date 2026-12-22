@@ -22,11 +22,11 @@
 
 ## Повторный запуск
 
-Из корня репозитория в PowerShell после [обучения baseline](fasterrcnn_baseline.md):
+Из корня репозитория в PowerShell после [нового обучения baseline](fasterrcnn_baseline.md) и получения закреплённого оценщика MONKEY по [README](../README.md#повторение-обучения-и-оценки):
 
 ```powershell
 .\.venv-train\Scripts\python.exe -m pip install -r requirements-validation.txt
-.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_validation.json
+.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_validation.json --training-run-dir results/reproductions/baseline_1 --output-dir results/reproductions/baseline_1_validation
 ```
 
-[Конфиг](../configs/fasterrcnn_validation.json) фиксирует split, хеш checkpoint, масштаб, размер фрагмента, перекрытие и минимальную уверенность для FROC. Каждый успешно обработанный слайд сохраняет предсказания и разметку в `results/fasterrcnn_validation/`; сам TIFF удаляется из временного validation-кэша для экономии диска. Повторный запуск проверяет хеши предсказаний и пропускает готовые случаи. Подробный журнал находится в [`fasterrcnn_validation.log`](fasterrcnn_validation.log), машинный результат официального оценщика — в `results/fasterrcnn_validation/official_output/metrics.json`.
+[Конфиг](../configs/fasterrcnn_validation.json) фиксирует split, хеш исходного checkpoint, масштаб, размер фрагмента, перекрытие и минимальную уверенность для FROC. При новом прогоне скрипт сверяет новый checkpoint со сводкой обучения и сохраняет предсказания, метрики и журнал в `results/reproductions/baseline_1_validation/`. Сам TIFF удаляется из временного validation-кэша для экономии диска; повтор команды проверки пропускает готовые случаи. Результат исходного запуска и его [журнал](fasterrcnn_validation.log) остаются в `results/fasterrcnn_validation/` и `docs/`.

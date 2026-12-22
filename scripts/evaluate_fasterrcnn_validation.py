@@ -29,12 +29,13 @@ from shapely.ops import unary_union
 import tifffile
 import torch
 
-from prepare_monkey_sample import download_slide, download_small
+from prepare_monkey_sample import download_slide, download_small, head
 from run_official_eval_examples import EVALUATOR_SHA256_LF, SequentialPool
 from train_fasterrcnn_baseline import build_model, load_run_config
 
 
 ROOT = Path(__file__).resolve().parents[1]
+REPRODUCTIONS = ROOT / "results" / "reproductions"
 CONFIG_PATH = ROOT / "configs" / "fasterrcnn_validation.json"
 IMPROVED_CONFIG_PATH = ROOT / "configs" / "fasterrcnn_horizontal_flip_validation.json"
 TRAIN_SUMMARY_PATH = ROOT / "results" / "fasterrcnn_baseline" / "summary.json"
@@ -72,6 +73,8 @@ def validate_inputs(config: dict) -> tuple[list[str], str, str]:
         raise ValueError("Validation overlaps train or test")
     train_summary = json.loads(TRAIN_SUMMARY_PATH.read_text(encoding="utf-8"))
     training_config_path = ROOT / config.get("training_config", "configs/fasterrcnn_baseline.json")
+    if train_summary["provenance"]["config_sha256"] != sha(training_config_path):
+        raise ValueError("Training run used a different configuration")
     if ("training_config_sha256" in config
             and sha(training_config_path) != config["training_config_sha256"]):
         raise ValueError("Training configuration checksum mismatch")
@@ -79,6 +82,7 @@ def validate_inputs(config: dict) -> tuple[list[str], str, str]:
     checkpoint_hash = sha(checkpoint)
     if (train_summary["status"] != "completed" or train_summary["train_cases"] != 57
             or checkpoint_hash != train_summary["checkpoint_sha256"]
+            or train_summary["checkpoint"].replace("\\", "/") != config["checkpoint"]
             or checkpoint_hash != config["checkpoint_sha256"]):
         raise ValueError("Training checkpoint provenance mismatch")
     if config["official_commit"] != "39ac881a2877e5f3ecab99b1ae6993bbe38f837b":
@@ -276,8 +280,8 @@ def process_case(case_id: str, model: torch.nn.Module, config: dict,
         if data["name"] != name or not data.get("rois") or data["area_rois"] <= 0:
             raise ValueError(f"Invalid mm ground truth: {path}")
     slide = ROOT / "data" / "validation" / case_id / "images" / f"{case_id}_PAS_CPG.tif"
-    expected = int(__import__("requests").head(
-        f"https://monkey-training.s3.amazonaws.com/images/pas-cpg/{slide.name}", timeout=30
+    expected = int(head(
+        f"https://monkey-training.s3.amazonaws.com/images/pas-cpg/{slide.name}"
     ).headers["Content-Length"])
     if not slide.exists() and shutil.disk_usage(ROOT).free < expected + 256 * 1024 * 1024:
         raise RuntimeError(f"Insufficient disk space for {slide.name}")
@@ -383,7 +387,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     parser.add_argument("--case-id", help="Process one validation case, then stop")
+    parser.add_argument("--training-run-dir", type=Path,
+                        help="Fresh training run under results/reproductions/")
+    parser.add_argument("--output-dir", type=Path,
+                        help="Separate resumable validation output under results/reproductions/")
     args = parser.parse_args()
+    if (args.training_run_dir is None) != (args.output_dir is None):
+        raise ValueError("Provide --training-run-dir and --output-dir together")
     if args.config.resolve() == IMPROVED_CONFIG_PATH.resolve():
         OUTPUT = ROOT / "results" / "fasterrcnn_horizontal_flip_validation"
         LOG = ROOT / "docs" / "fasterrcnn_horizontal_flip_validation.log"
@@ -402,6 +412,21 @@ def main() -> None:
             raise ValueError("Improved validation must use the baseline evaluation protocol")
         if config.get("training_config") != "configs/fasterrcnn_horizontal_flip.json":
             raise ValueError("Unexpected improved training configuration")
+    if args.training_run_dir is not None:
+        training_dir = args.training_run_dir.resolve()
+        output_dir = args.output_dir.resolve()
+        for path in (training_dir, output_dir):
+            if not path.is_relative_to(REPRODUCTIONS.resolve()) or path == REPRODUCTIONS.resolve():
+                raise ValueError("Reproduction directories must be under results/reproductions/")
+        if training_dir == output_dir:
+            raise ValueError("Training and validation directories must differ")
+        TRAIN_SUMMARY_PATH = training_dir / "summary.json"
+        checkpoint = training_dir / "model.pt"
+        config["checkpoint"] = str(checkpoint.relative_to(ROOT)).replace("\\", "/")
+        config["checkpoint_sha256"] = sha(checkpoint)
+        OUTPUT = output_dir
+        LOG = output_dir / "validation.log"
+        config_bytes = json.dumps(config, sort_keys=True, separators=(",", ":")).encode("utf-8")
     config_hash = sha256(config_bytes).hexdigest()
     case_ids, split_hash, checkpoint_hash = validate_inputs(config)
     if args.case_id and args.case_id not in case_ids:

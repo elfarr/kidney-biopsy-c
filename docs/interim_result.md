@@ -29,7 +29,7 @@
 | Отражение `results/fasterrcnn_horizontal_flip_validation/official_output/metrics.json` | `80c579cf2181f1e14e2b402f00cc3a991db2f3e58a7dd1e29beca34df921a5f9` |
 | Исходный оценщик MONKEY | коммит `39ac881a2877e5f3ecab99b1ae6993bbe38f837b` |
 
-Checkpoint, предсказания и машинные сводки находятся в игнорируемом Git каталоге `results/`; команды повторения и журналы сохранены в [отчёте baseline](fasterrcnn_baseline.md), [отчёте validation](fasterrcnn_validation.md) и [отчёте улучшенного запуска](fasterrcnn_horizontal_flip.md). Черновик связного раздела работы — [«Эксперименты»](experiments_draft.md).
+Оба checkpoint сохранены в Git LFS, сводки исходных запусков и официальные `metrics.json` — в Git. Предсказания по случаям и новые запуски в `results/` игнорируются. Числа также доступны как [CSV](december_validation_metrics.csv) и [график](figures/december_validation_comparison.png); команды повторения и журналы сохранены в [отчёте baseline](fasterrcnn_baseline.md), [отчёте validation](fasterrcnn_validation.md) и [отчёте улучшенного запуска](fasterrcnn_horizontal_flip.md). Черновик связного раздела работы — [«Эксперименты»](experiments_draft.md).
 
 ## Выявленные ограничения
 

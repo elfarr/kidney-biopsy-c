@@ -40,8 +40,8 @@
 Из корня репозитория в PowerShell:
 
 ```powershell
-.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_horizontal_flip.json
-.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_horizontal_flip_validation.json
+.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_horizontal_flip.json --run-dir results/reproductions/flip_1
+.\.venv-train\Scripts\python.exe -X utf8 scripts/evaluate_fasterrcnn_validation.py --config configs/fasterrcnn_horizontal_flip_validation.json --training-run-dir results/reproductions/flip_1 --output-dir results/reproductions/flip_1_validation
 ```
 
 Полные машинные результаты находятся в `results/fasterrcnn_validation/summary.json` и `results/fasterrcnn_horizontal_flip_validation/summary.json`.

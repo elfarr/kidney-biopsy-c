@@ -8,7 +8,7 @@
 
 ## Повторный запуск
 
-Из корня репозитория в PowerShell:
+Из корня репозитория в PowerShell. Новый прогон записывается в отдельный каталог; полный путь от чистого клона, включая оценщик, приведён в [README](../README.md#повторение-обучения-и-оценки):
 
 ```powershell
 python -m venv .venv
@@ -18,12 +18,12 @@ python -m venv .venv
 
 python -m venv .venv-train
 .\.venv-train\Scripts\python.exe -m pip install -r requirements-fasterrcnn.txt --index-url https://download.pytorch.org/whl/cu132 --extra-index-url https://pypi.org/simple
-.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_baseline.json
+.\.venv-train\Scripts\python.exe -X utf8 scripts/train_fasterrcnn_baseline.py --config configs/fasterrcnn_baseline.json --run-dir results/reproductions/baseline_1
 ```
 
 Подготовка слайдов возобновляет неполные загрузки, сверяет S3 ETag и проверяет координаты аннотаций. Подготовка патчей повторно использует архивы только при совпадении настроек, исходных файлов и SHA-256 архива. Скрипт обучения отвергает неполные архивы: он проверяет точный список 57 train ID, хеш закреплённого split и наличие 912 патчей.
 
-Результаты сохраняются в `results/fasterrcnn_baseline/summary.json` и `results/fasterrcnn_baseline/model.pt`; журнал запуска — в [`fasterrcnn_baseline.log`](fasterrcnn_baseline.log). Исходные TIFF, патчи и checkpoint находятся в игнорируемых Git каталогах `data/` и `results/`.
+Зафиксированный исходный запуск находится в `results/fasterrcnn_baseline/summary.json` и `results/fasterrcnn_baseline/model.pt`, его журнал — в [`fasterrcnn_baseline.log`](fasterrcnn_baseline.log). Исходный checkpoint сохранён через Git LFS. Приведённая команда сохраняет новый checkpoint, сводку и журнал в `results/reproductions/baseline_1/`. Исходные TIFF, патчи и новые запуски остаются в игнорируемых Git каталогах.
 
 ## Что означают метрики
 

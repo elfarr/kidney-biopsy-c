@@ -16,3 +16,25 @@ data/
 
 results/*
 !results/.gitkeep
+
+# Frozen December experiment artifacts; raw images and generated predictions stay local.
+!results/fasterrcnn_baseline/
+results/fasterrcnn_baseline/*
+!results/fasterrcnn_baseline/model.pt
+!results/fasterrcnn_baseline/summary.json
+!results/fasterrcnn_horizontal_flip/
+results/fasterrcnn_horizontal_flip/*
+!results/fasterrcnn_horizontal_flip/model.pt
+!results/fasterrcnn_horizontal_flip/summary.json
+!results/fasterrcnn_validation/
+results/fasterrcnn_validation/*
+!results/fasterrcnn_validation/summary.json
+!results/fasterrcnn_validation/official_output/
+results/fasterrcnn_validation/official_output/*
+!results/fasterrcnn_validation/official_output/metrics.json
+!results/fasterrcnn_horizontal_flip_validation/
+results/fasterrcnn_horizontal_flip_validation/*
+!results/fasterrcnn_horizontal_flip_validation/summary.json
+!results/fasterrcnn_horizontal_flip_validation/official_output/
+results/fasterrcnn_horizontal_flip_validation/official_output/*
+!results/fasterrcnn_horizontal_flip_validation/official_output/metrics.json

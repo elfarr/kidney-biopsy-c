@@ -36,6 +36,7 @@ SPLIT = ROOT / "configs" / "splits" / "monkey_public_v1.json"
 PREPARED = ROOT / "results" / "training_examples" / "summary.json"
 OUTPUT = ROOT / "results" / "fasterrcnn_baseline"
 LOG = ROOT / "docs" / "fasterrcnn_baseline.log"
+REPRODUCTIONS = ROOT / "results" / "reproductions"
 CLASSES = {1: "lymphocytes", 2: "monocytes"}
 RADII_MM = {1: 0.004, 2: 0.005, 0: 0.005}
 MIN_BOX_SIDE_PX = 4
@@ -229,8 +230,17 @@ def load_run_config(path: Path) -> tuple[dict, Path, Path]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--run-dir", type=Path,
+                        help="Write a fresh run under results/reproductions/ instead of replacing the frozen run")
     args = parser.parse_args()
     config, output, log_path = load_run_config(args.config)
+    if args.run_dir is not None:
+        output = args.run_dir.resolve()
+        if not output.is_relative_to(REPRODUCTIONS.resolve()) or output == REPRODUCTIONS.resolve():
+            raise ValueError("--run-dir must be a child of results/reproductions/")
+        if output.exists():
+            raise FileExistsError(f"Choose a new --run-dir: {output}")
+        log_path = output / "train.log"
     if config["epochs"] < 1 or config["batch_size"] != 1:
         raise ValueError("Expected at least one epoch and batch size 1")
     if config["num_classes_including_background"] != 3 or config["score_thresholds"] != [0.4, 0.9]:
